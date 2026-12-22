@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Giro · Operaciones (ordenador)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15161A}
+a{color:#15161A}a:hover{color:#33353D}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:500;margin:0;letter-spacing:-0.01em}p{margin:0}ul{margin:0}
+.root{container-type:inline-size;position:relative;isolation:isolate;overflow-x:clip;box-sizing:border-box;background:radial-gradient(620px 460px at 88% 34%,rgba(145,191,228,0.20),rgba(145,191,228,0) 70%),radial-gradient(560px 420px at 6% 66%,rgba(145,191,228,0.14),rgba(145,191,228,0) 70%),linear-gradient(180deg,#FFFFFF 0%,#F4F5F8 15%,#FFFFFF 30%,#F4F5F8 45%,#FFFFFF 60%,#F4F5F8 75%,#FFFFFF 88%,#F4F5F8 100%)}
+.glass{position:relative;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,0.58) 0%,rgba(255,255,255,0.16) 50%,rgba(255,255,255,0.34) 100%);border:0;border-radius:8px;box-shadow:inset 0 1px 1px rgba(255,255,255,0.95),inset 0 0 26px rgba(255,255,255,0.38),0 10px 36px rgba(31,38,64,0.08),0 2px 8px rgba(31,38,64,0.04);backdrop-filter:blur(24px) saturate(210%) brightness(1.04);-webkit-backdrop-filter:blur(24px) saturate(210%) brightness(1.04)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0) 32%),radial-gradient(120% 80% at 10% 0%,rgba(255,255,255,0.7),rgba(255,255,255,0) 55%)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.35) 35%,rgba(255,255,255,0.08) 60%,rgba(255,255,255,0.75) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;background:#15161A;color:#fff;text-decoration:none;font-weight:500;font-size:15px}.btn:hover{background:#33353D;color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;color:#15161A;text-decoration:none;font-weight:500;font-size:15px;border:1px solid #CBCCD0;background:rgba(255,255,255,0.6)}
+.wrap{padding-left:80px;padding-right:80px}.sec{padding-top:120px;padding-bottom:120px}.line{border-top:0}
+.h1{font-size:56px;line-height:1.08}.h2{font-size:44px;line-height:1.12}.sub{font-size:18px;line-height:1.6;color:#33353D;margin-top:16px}.tx{font-size:16px;line-height:1.6;color:#33353D}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mob{display:none}
+.dd{position:relative}.ddm{display:none;position:absolute;left:-14px;top:100%;padding-top:10px;z-index:50}.dd:hover .ddm,.dd:focus-within .ddm{display:block}.ddm a:hover{background:rgba(145,191,228,0.22)}.ddm .glass{background:rgba(255,255,255,0.94)}
+.ag{width:1em;height:1em;flex-shrink:0;position:relative;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.95),rgba(255,255,255,0.35) 45%,rgba(255,255,255,0.55) 100%);border:1px solid rgba(255,255,255,0.9);box-shadow:inset 0 2px 2px #fff,inset 0 -0.05em 0.1em rgba(145,191,228,0.3),inset 0 0 0.12em rgba(255,255,255,0.5),0 0.07em 0.17em rgba(21,22,26,0.14);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);display:flex;align-items:center;justify-content:center}
+.eyes{display:flex;gap:0.17em;animation:look 7s ease-in-out infinite}.eye{display:block;width:0.1em;height:0.14em;background:#15161A;border-radius:50%;animation:blink 7s infinite}
+@keyframes look{0%,10%{transform:translate(0,0)}16%,34%{transform:translate(-30%,0)}40%,52%{transform:translate(0,0)}58%,76%{transform:translate(0,-30%)}82%,100%{transform:translate(0,0)}}
+@keyframes blink{0%,35%,37.5%,77%,79.5%,100%{transform:scaleY(1)}36.2%,78.2%{transform:scaleY(0.1)}}
+.node{position:relative;font:inherit;color:#15161A}.det{display:block;font-size:12.5px;line-height:1.45;font-weight:400;color:#33353D;margin-top:4px}
+.chip{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:15px;font-weight:500;text-align:left;width:100%;box-sizing:border-box}
+.flow{stroke-dasharray:4 7;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}
+.dot{width:8px;height:8px;border-radius:50%;background:#91BFE4;flex-shrink:0}
+@container (max-width:600px){.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:72px;padding-bottom:72px}.h1{font-size:32px;line-height:1.12}.h2{font-size:30px}.sub{font-size:16px}.tx{font-size:15px}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.g3{gap:28px}.dsk{display:none !important}.mob{display:block}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+
+.grpGrid{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}.h2s{font-size:34px;margin-top:6px}.pnum{font-family:Outfit,sans-serif;font-size:15px;color:#33353D}
+.hint{font-size:13px;color:#33353D;margin-top:20px;display:flex;align-items:center;gap:8px}
+.diag{padding:40px}.box{position:relative}.stop{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Outfit,sans-serif;font-size:15px}
+.pAg{position:absolute;left:0;top:0;offset-rotate:0deg;offset-anchor:center;z-index:3}
+.lbl{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:none;border:0;padding:6px}
+.lbl b{font-family:Outfit,sans-serif;font-weight:500;font-size:17px;line-height:1.25}.lbl small{font-size:13px;color:#33353D;line-height:1.4}
+.others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #CBCCD0}.others a{padding:24px 20px;text-decoration:none;font-family:Outfit,sans-serif;font-size:19px;border-left:1px solid #CBCCD0}.others a:first-child{border-left:0;padding-left:0}
+@container (max-width:600px){.grpGrid{grid-template-columns:minmax(0,1fr);gap:24px}.h2s{font-size:26px}.diag{padding:20px}.others{grid-template-columns:minmax(0,1fr)}.others a{border-left:0;border-bottom:1px solid #CBCCD0;padding:18px 0}}
+@keyframes ops{0%{offset-distance:0%}8.00%,13.00%{offset-distance:12.12%}23.00%,28.00%{offset-distance:27.27%}38.00%,43.00%{offset-distance:42.42%}53.00%,58.00%{offset-distance:57.58%}68.00%,73.00%{offset-distance:72.73%}83.00%,88.00%{offset-distance:87.88%}96.00%,100%{offset-distance:100%}}@keyframes opsh{0%,8.50%,12.50%,23.50%,27.50%,38.50%,42.50%,53.50%,57.50%,68.50%,72.50%,83.50%,87.50%,100%{transform:translateY(0)}10.50%,25.50%,40.50%,55.50%,70.50%,85.50%{transform:translateY(-24px)}}@keyframes opsl0{0%,7.00%,14.00%,100%{background:rgba(255,255,255,0.5)}8.50%,12.50%{background:rgba(145,191,228,0.5)}}@keyframes opsl1{0%,22.00%,29.00%,100%{background:rgba(255,255,255,0.5)}23.50%,27.50%{background:rgba(145,191,228,0.5)}}@keyframes opsl2{0%,37.00%,44.00%,100%{background:rgba(255,255,255,0.5)}38.50%,42.50%{background:rgba(145,191,228,0.5)}}@keyframes opsl3{0%,52.00%,59.00%,100%{background:rgba(255,255,255,0.5)}53.50%,57.50%{background:rgba(145,191,228,0.5)}}@keyframes opsl4{0%,67.00%,74.00%,100%{background:rgba(255,255,255,0.5)}68.50%,72.50%{background:rgba(145,191,228,0.5)}}@keyframes opsl5{0%,82.00%,89.00%,100%{background:rgba(255,255,255,0.5)}83.50%,87.50%{background:rgba(145,191,228,0.5)}}@container (max-width:600px){.cta{padding:32px 24px !important}.cta .btn{width:100%}}</style>
+</helmet>
+<div class="root" style="width: 1440px; min-height: 1790px">
+<header class="glass" style="position: sticky; top: 16px; z-index: 40; display: flex; align-items: center; justify-content: space-between; margin: 16px 40px 0; padding: 12px 12px 12px 40px">
+<a href="Main.dc.html"><img src="/_blob/70fa086dee58f1b344f0babb80f7c870" alt="giro. Ir al inicio" style="height: 30px; width: auto; display: block; transform: translateY(3px)"></a>
+<nav style="display: flex; align-items: center; gap: 36px; font-size: 15px"><div class="dd"><a href="Main.dc.html#servicios" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px">Soluciones <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg></a><div class="ddm"><div class="glass" style="padding: 8px; min-width: 220px"><a href="AI-OS-escritorio.dc.html" style="display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none">AI Operating System</a><a href="Operaciones-escritorio.dc.html" style="display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none">Operaciones</a><a href="Ventas-escritorio.dc.html" style="display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none">Comercial</a><a href="Datos-escritorio.dc.html" style="display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none">Datos</a><a href="Formacion-escritorio.dc.html" style="display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none">Formación</a></div></div></div><a href="Main.dc.html#metodo" style="text-decoration: none">Cómo trabajamos</a><a href="Main.dc.html#equipo" style="text-decoration: none">Quiénes somos</a><a class="btn" href="Hablemos-escritorio.dc.html" style="height: 42px; padding: 0 20px">Hablemos</a></nav>
+</header>
+
+<section class="wrap" style="padding-top: 56px; padding-bottom: 96px"><a href="Main.dc.html#servicios" style="font-size: 15px; text-decoration: none; color: #33353D; display: inline-flex; align-items: center; min-height: 44px">← Volver a servicios</a><h1 class="h1" style="margin-top: 36px">Operaciones y procesos</h1><p class="sub" style="max-width: 760px; margin-top: 20px">Procesos ordenados y tareas repetitivas automatizadas, para que la operación no dependa de la memoria de cada persona.</p></section>
+<section class="wrap sec line" style="padding-top: 80px"><h2 class="h2s">Qué incluye</h2><p class="tx" style="margin-top: 10px; max-width: 720px">El agente recorre tu operación de punta a punta: estos son los puntos donde la ordenamos y la automatizamos.</p><div class="glass diag" style="margin-top: 32px"><div class="box" style="width: 1200px; height: 300px">
+<svg aria-hidden="true" width="1200" height="300" style="position: absolute; inset: 0; overflow: visible"><path d="M -60 100 H 1260" stroke="#9FA9AE" stroke-width="2" fill="none"></path></svg>
+<div class="glass stop" style="left: 64px; top: 64px; width: 72px; height: 72px; animation: opsl0 18s infinite"></div>
+<div class="node lbl" style="left: 100px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">Implementación de clientes</b><span class="det">Etapas claras y automatizadas para cada cliente nuevo.</span></span></div>
+<div class="glass stop" style="left: 264px; top: 64px; width: 72px; height: 72px; animation: opsl1 18s infinite"></div>
+<div class="node lbl" style="left: 300px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">Tareas repetitivas</b><span class="det">Automatizamos lo que hoy se copia a mano entre áreas.</span></span></div>
+<div class="glass stop" style="left: 464px; top: 64px; width: 72px; height: 72px; animation: opsl2 18s infinite"></div>
+<div class="node lbl" style="left: 500px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">Procesos y ritmo de trabajo</b><span class="det">Reglas y etapas para operar con consistencia.</span></span></div>
+<div class="glass stop" style="left: 664px; top: 64px; width: 72px; height: 72px; animation: opsl3 18s infinite"></div>
+<div class="node lbl" style="left: 700px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">Alertas operativas</b><span class="det">Te avisamos cuando algo se sale de lo esperado.</span></span></div>
+<div class="glass stop" style="left: 864px; top: 64px; width: 72px; height: 72px; animation: opsl4 18s infinite"></div>
+<div class="node lbl" style="left: 900px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">IA en recursos humanos</b><span class="det">Selección y contratación de punta a punta.</span></span></div>
+<div class="glass stop" style="left: 1064px; top: 64px; width: 72px; height: 72px; animation: opsl5 18s infinite"></div>
+<div class="node lbl" style="left: 1100px; top: 150px; width: 176px"><span style="display: block"><b style="display: block; font-family: Outfit, sans-serif; font-weight: 500; font-size: 17px">Integración tras una fusión</b><span class="det">Equipos, sistemas y procesos en una sola forma de operar.</span></span></div>
+<div class="pAg" style="offset-path: path('M -60 100 H 1260'); animation: ops 18s ease-in-out infinite"><div style="animation: opsh 18s ease-in-out infinite"><div class="ag" style="font-size: 52px" role="img" aria-label="Agente de Giro"><div class="eyes"><i class="eye"></i><i class="eye"></i></div></div></div></div></div></div></section>
+<section class="wrap" style="padding-bottom: 96px">
+<div class="glass cta" style="padding: 64px 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px">
+<div><h2 class="h2">¿Por dónde empezamos?</h2><p class="sub">Cuéntanos qué te gustaría resolver y te proponemos un primer paso.</p></div>
+<a class="btn" href="Hablemos-escritorio.dc.html" style="height: 56px; padding: 0 32px; font-size: 16px">Hablemos</a>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 80px"><p style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #33353D; margin-bottom: 12px">Otros bloques</p><div class="others"><a href="AI-OS-escritorio.dc.html">AI OS →</a><a href="Ventas-escritorio.dc.html">Ventas, comercial y clientes →</a><a href="Datos-escritorio.dc.html">Datos, visibilidad y control →</a><a href="Formacion-escritorio.dc.html">Formación y adopción →</a></div></section>
+<footer class="wrap" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px; color: #33353D">
+<img src="/_blob/70fa086dee58f1b344f0babb80f7c870" alt="giro." style="height: 22px; width: auto">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px"><a href="https://www.linkedin.com/in/claudiarobledo/">LinkedIn Claudia</a><a href="https://www.linkedin.com/in/florenciagorrini/">LinkedIn Florencia</a><span>© 2026 Giro</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1790}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

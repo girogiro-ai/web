@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Giro · Hablemos (ordenador)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15161A}
+a{color:#15161A}a:hover{color:#33353D}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:500;margin:0}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #CBCCD0;border-radius:8px;background:rgba(255,255,255,0.8);font:inherit;font-size:15px;padding:0 14px;color:#15161A}
+input{height:44px}
+textarea{padding:12px 14px;height:88px;resize:none}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F8 100%)">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; padding: 24px 80px; filter: blur(2px); opacity: 0.7">
+<img src="/_blob/70fa086dee58f1b344f0babb80f7c870" alt="" style="height: 30px">
+<div style="margin-top: 150px; font-family: Outfit, sans-serif; font-size: 68px; line-height: 1.05; max-width: 820px; font-weight: 500">Diseñamos e implementamos sistemas de Inteligencia Artificial para tu empresa.</div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(21,22,26,0.35)"></div>
+
+<div role="dialog" aria-label="Hablemos" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1040px; box-sizing: border-box; padding: 44px 48px; border-radius: 8px; background: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 24px 64px rgba(21,22,26,0.2); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+<a href="Main.dc.html" aria-label="Cerrar" style="position: absolute; right: 20px; top: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<h2 style="font-size: 40px">Hablemos</h2>
+<p style="font-size: 17px; color: #33353D; margin: 10px 0 32px">Elige el momento que mejor te venga y cuéntanos qué te gustaría resolver.</p>
+
+<div style="display: grid; grid-template-columns: 300px 160px minmax(0, 1fr); gap: 32px">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><span style="font-weight: 600; font-size: 15px">Enero 2027</span><span style="font-size: 13px; color: #33353D">Reunión de 30 min · Google Meet</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: #33353D; text-align: center; margin-bottom: 6px"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+<button onClick="{{ d.pick }}" disabled="{{ d.off }}" aria-label="{{ d.label }}" style="height: 38px; border-radius: 8px; border: 0; font: inherit; font-size: 14px; background: {{ d.bg }}; color: {{ d.fg }}; cursor: pointer">{{ d.n }}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-weight: 600; font-size: 15px; margin-bottom: 14px">{{ dayTitle }}</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="5">
+<button onClick="{{ s.pick }}" style="height: 44px; border-radius: 8px; font: inherit; font-size: 15px; border: 1px solid {{ s.bd }}; background: {{ s.bg }}; color: {{ s.fg }}; cursor: pointer">{{ s.t }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div><label for="n">Nombre</label><input id="n" placeholder="Tu nombre"></div>
+<div><label for="e">Email</label><input id="e" placeholder="tu@empresa.com"></div>
+</div>
+<div><label for="c">Empresa</label><input id="c" placeholder="Nombre de tu empresa"></div>
+<div><label for="q">¿Qué te gustaría resolver?</label><textarea id="q" placeholder="Cuéntanos en dos líneas qué te gustaría resolver"></textarea></div>
+<button style="height: 52px; border-radius: 8px; border: 0; background: #15161A; color: #fff; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Reservar · {{ summary }}</button>
+<p style="font-size: 12px; line-height: 1.5; color: #33353D; margin: 0">Usaremos tus datos solo para preparar y gestionar esta reunión.</p>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 12, slot: '10:00' }; }
+  renderVals() {
+    const names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const days = [];
+    for (let i = 0; i < 4; i++) days.push({ n: '', off: true, label: 'vacío', bg: 'transparent', fg: '#15161A', pick: () => {} });
+    for (let n = 1; n <= 31; n++) {
+      const wd = new Date(2027, 0, n).getDay();
+      const off = wd === 0 || wd === 6 || n < 11;
+      const sel = n === this.state.day;
+      days.push({ n, off, label: n + ' de enero', bg: sel ? '#15161A' : (off ? 'transparent' : 'rgba(145,191,228,0.28)'), fg: sel ? '#FFFFFF' : (off ? '#9A9CA3' : '#15161A'), pick: () => this.setState({ day: n }) });
+    }
+    const times = ['09:30', '10:00', '11:30', '16:00', '17:30'];
+    const slots = times.map((t) => { const sel = t === this.state.slot; return { t, bd: sel ? '#15161A' : '#CBCCD0', bg: sel ? '#15161A' : 'rgba(255,255,255,0.8)', fg: sel ? '#FFFFFF' : '#15161A', pick: () => this.setState({ slot: t }) }; });
+    const wd = names[new Date(2027, 0, this.state.day).getDay()];
+    const dayTitle = wd.charAt(0).toUpperCase() + wd.slice(1) + ' ' + this.state.day;
+    return { days, slots, dayTitle, summary: wd + ' ' + this.state.day + ' a las ' + this.state.slot };
+  }
+}
+</script>
+</body>
+</html>

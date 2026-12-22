@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Giro · Hablemos (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15161A}
+a{color:#15161A}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:500;margin:0}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #CBCCD0;border-radius:8px;background:rgba(255,255,255,0.85);font:inherit;font-size:16px;padding:0 14px;color:#15161A}
+input{height:48px}
+textarea{padding:12px 14px;height:96px;resize:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 930px; box-sizing: border-box; position: relative; overflow: hidden; background: rgba(21,22,26,0.35)">
+<div role="dialog" aria-label="Hablemos" style="position: absolute; left: 0; right: 0; top: 24px; bottom: 0; padding: 28px 20px 32px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #FFFFFF 0%, #F4F5F8 100%); box-shadow: 0 -12px 40px rgba(21,22,26,0.18); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<h2 style="font-size: 32px">Hablemos</h2>
+<a href="Inicio-movil.dc.html" aria-label="Cerrar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #CBCCD0; margin: -6px -4px 0 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</div>
+<p style="font-size: 16px; line-height: 1.5; color: #33353D; margin: -6px 0 0">Elige el momento que mejor te venga y cuéntanos qué te gustaría resolver.</p>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #33353D; margin-bottom: 10px"><span style="font-weight: 600; color: #15161A">Enero 2027</span><span>30 min · Google Meet</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+<button onClick="{{ d.pick }}" style="height: 60px; border-radius: 8px; border: 0; font: inherit; background: {{ d.bg }}; color: {{ d.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer"><span style="font-size: 12px">{{ d.w }}</span><span style="font-size: 18px; font-weight: 600">{{ d.n }}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="5">
+<button onClick="{{ s.pick }}" style="height: 44px; border-radius: 8px; font: inherit; font-size: 15px; border: 1px solid {{ s.bd }}; background: {{ s.bg }}; color: {{ s.fg }}; cursor: pointer">{{ s.t }}</button>
+</sc-for>
+</div>
+<div><label for="mn">Nombre</label><input id="mn" placeholder="Tu nombre"></div>
+<div><label for="me">Email</label><input id="me" placeholder="tu@empresa.com"></div>
+<div><label for="mc">Empresa</label><input id="mc" placeholder="Nombre de tu empresa"></div>
+<div><label for="mq">¿Qué te gustaría resolver?</label><textarea id="mq" placeholder="Cuéntanos en dos líneas qué te gustaría resolver"></textarea></div>
+<button style="height: 52px; border-radius: 8px; border: 0; background: #15161A; color: #fff; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; flex-shrink: 0">Reservar · {{ summary }}</button>
+<p style="font-size: 12px; line-height: 1.5; color: #33353D; margin: -6px 0 0">Usaremos tus datos solo para preparar y gestionar esta reunión.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":930}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 12, slot: '10:00' }; }
+  renderVals() {
+    const w = ['L', 'M', 'X', 'J', 'V'];
+    const days = [11, 12, 13, 14, 15].map((n, i) => { const sel = n === this.state.day; return { n, w: w[i], bg: sel ? '#15161A' : 'rgba(145,191,228,0.28)', fg: sel ? '#FFFFFF' : '#15161A', pick: () => this.setState({ day: n }) }; });
+    const slots = ['09:30', '10:00', '11:30', '16:00', '17:30'].map((t) => { const sel = t === this.state.slot; return { t, bd: sel ? '#15161A' : '#CBCCD0', bg: sel ? '#15161A' : 'rgba(255,255,255,0.85)', fg: sel ? '#FFFFFF' : '#15161A', pick: () => this.setState({ slot: t }) }; });
+    return { days, slots, summary: this.state.day + ' ene, ' + this.state.slot };
+  }
+}
+</script>
+</body>
+</html>

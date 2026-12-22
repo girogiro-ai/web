@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agente de Giro · propuesta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15161A}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:500;margin:0}
+.ag{position:relative;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.95),rgba(255,255,255,0.35) 45%,rgba(255,255,255,0.55) 100%);border:1px solid rgba(255,255,255,0.9);box-shadow:inset 0 2px 2px rgba(255,255,255,1),inset 0 -6px 14px rgba(145,191,228,0.25),inset 0 0 24px rgba(255,255,255,0.5),0 14px 34px rgba(21,22,26,0.12);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);display:flex;align-items:center;justify-content:center}
+.eyes{display:flex;animation:look 7s ease-in-out infinite}
+.eye{background:#15161A;border-radius:50%;animation:blink 7s infinite}
+@keyframes look{0%,10%{transform:translate(0,0)}16%,34%{transform:translate(-30%,0)}40%,52%{transform:translate(0,0)}58%,76%{transform:translate(0,-30%)}82%,100%{transform:translate(0,0)}}
+@keyframes blink{0%,35%,37.5%,77%,79.5%,100%{transform:scaleY(1)}36.2%,78.2%{transform:scaleY(0.1)}}
+.walk{position:absolute;left:0;bottom:24px;animation:walk 9s linear infinite}
+.hop{animation:hop 9s ease-in-out infinite}
+@keyframes walk{0%{transform:translateX(-120px)}16%,24%{transform:translateX(127px)}40%,48%{transform:translateX(472px)}64%,72%{transform:translateX(817px)}88%,100%{transform:translateX(1180px)}}
+@keyframes hop{0%,17%,23%,41%,47%,65%,71%,100%{transform:translateY(0)}20%,44%,68%{transform:translateY(-26px)}}
+@media (prefers-reduced-motion: reduce){.eyes,.eye,.walk,.hop{animation:none}.walk{transform:translateX(127px)}}
+</style>
+</helmet>
+<div style="width: 1120px; height: 940px; box-sizing: border-box; padding: 56px; background: radial-gradient(420px 320px at 22% 30%, rgba(145,191,228,0.28), rgba(145,191,228,0) 70%), linear-gradient(180deg, #FFFFFF 0%, #F4F5F8 100%); display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; align-items: center">
+<div style="display: flex; align-items: center; justify-content: center; height: 300px">
+<div class="ag" role="img" aria-label="Agente de Giro: un círculo con dos ojos" style="width: 200px; height: 200px">
+<div class="eyes" style="gap: 34px"><div class="eye" style="width: 20px; height: 28px"></div><div class="eye" style="width: 20px; height: 28px"></div></div>
+</div>
+</div>
+<div>
+<h1 style="font-size: 40px">El agente de Giro</h1>
+<p style="font-size: 17px; line-height: 1.6; color: #33353D; margin: 14px 0 24px">Un círculo de cristal, como las cajas de la web, con dos ojos negros. Se repite en bucle cada 7 segundos:</p>
+<ol style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: #15161A">
+<li>Mira a la izquierda</li>
+<li>Pestañea y vuelve al centro</li>
+<li>Mira un poco hacia arriba</li>
+<li>Pestañea y vuelve al centro</li>
+</ol>
+</div>
+</div>
+
+<div style="display: flex; gap: 28px; align-items: center; padding-top: 32px; border-top: 1px solid #CBCCD0">
+<p style="font-size: 14px; color: #33353D; margin: 0; width: 120px">Así se ve en cada momento</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="ag" style="width: 84px; height: 84px"><div style="display: flex; gap: 14px; transform: translate(-30%, 0)"><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div></div></div><span style="font-size: 13px; color: #33353D">Izquierda</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="ag" style="width: 84px; height: 84px"><div style="display: flex; gap: 14px"><div style="width: 9px; height: 2px; border-radius: 2px; background: #15161A"></div><div style="width: 9px; height: 2px; border-radius: 2px; background: #15161A"></div></div></div><span style="font-size: 13px; color: #33353D">Pestañeo</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="ag" style="width: 84px; height: 84px"><div style="display: flex; gap: 14px"><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div></div></div><span style="font-size: 13px; color: #33353D">Centro</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div class="ag" style="width: 84px; height: 84px"><div style="display: flex; gap: 14px; transform: translate(0, -30%)"><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div><div style="width: 9px; height: 12px; border-radius: 50%; background: #15161A"></div></div></div><span style="font-size: 13px; color: #33353D">Arriba</span></div>
+</div>
+
+<div style="padding-top: 32px; border-top: 1px solid #CBCCD0">
+<p style="font-size: 14px; color: #33353D; margin: 0 0 16px">Y así recorrería las tres columnas de "por qué Giro": entra por la izquierda, da un saltito bajo cada columna y sale por la derecha.</p>
+<div style="position: relative; height: 210px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; font-family: Outfit, sans-serif; font-size: 20px">
+<div style="padding-top: 8px; border-top: 1px solid #CBCCD0">Soluciones a medida</div>
+<div style="padding-top: 8px; border-top: 1px solid #CBCCD0">Doble mirada técnica y de negocio</div>
+<div style="padding-top: 8px; border-top: 1px solid #CBCCD0">Acompañamiento mano a mano</div>
+</div>
+<div class="walk"><div class="hop"><div class="ag" style="width: 80px; height: 80px"><div class="eyes" style="gap: 13px"><div class="eye" style="width: 9px; height: 12px"></div><div class="eye" style="width: 9px; height: 12px"></div></div></div></div></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
