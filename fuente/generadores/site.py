@@ -173,7 +173,13 @@ html = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web de Giro</title>
+<title>Giro · Diseñamos e implementamos IA para empresas</title>
+<meta name="description" content="Giro diseña e implementa soluciones de IA a medida para resolver problemas operativos y del día a día de las empresas, y acompaña al equipo hasta que las usa.">
+<meta property="og:title" content="Giro · Diseñamos e implementamos IA para empresas">
+<meta property="og:description" content="Giro diseña e implementa soluciones de IA a medida para resolver problemas operativos y del día a día de las empresas, y acompaña al equipo hasta que las usa.">
+<meta property="og:url" content="https://girogiro.ai/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
 <meta name="claude:search" content="Prototipo navegable de la web de Giro, una agencia de inteligencia artificial para empresas. Se puede recorrer la página de inicio, las páginas de cada bloque de servicios y la ventana para reservar una llamada, en ordenador y en móvil. Estilo claro de cristal translúcido con un pequeño personaje animado de dos ojos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
