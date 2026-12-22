@@ -522,7 +522,12 @@ function onScroll() {
 
 let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
-addEventListener('resize', () => { if (variant() !== curV) { const page = cur; curV = null; render(page); } else fit(); });
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastW) return; /* iPhone: la barra de Safari cambia el alto al hacer scroll; solo reaccionamos a cambios de ancho */
+  lastW = innerWidth;
+  if (variant() !== curV) { const page = cur; curV = null; render(page); } else fit();
+});
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href="#hablemos"]');
