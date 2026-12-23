@@ -55,7 +55,7 @@ all_css = CSS + HOME_CSS + BLOCK_CSS + AIOS_CSS + CTA_CSS + ops_d + ops_m + ven_
 all_css = all_css.replace('max-width:600px', 'max-width:700px')
 all_css = re.sub(r'@supports \(animation-timeline: view\(\)\)\{.*?\}\}\n', '', all_css)
 all_css += r'''
-:root{color-scheme:light}html{scroll-behavior:smooth;scroll-padding-top:96px}
+:root{color-scheme:light}html{scroll-padding-top:96px}
 .root{width:100%;min-height:100vh}
 .heroGrid{grid-template-columns:minmax(0,980px) minmax(0,1fr)}.heroAg{font-size:clamp(170px,21vw,300px)}
 .fit{transform-origin:0 0}
@@ -90,10 +90,11 @@ const ANCH = ['servicios', 'metodo', 'equipo'];
 let cur = null, curV = null;
 const variant = () => (innerWidth <= 700 ? 'm' : 'd');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-/* Pruebas de scroll en móvil: ?p=1 sin efectos de scroll, ?p=2 sin animaciones, ?p=3 todo lo anterior y sin sombras ni degradados */
+/* Pruebas de scroll en móvil: ?p=1 sin efectos de scroll, ?p=2 sin animaciones, ?p=3 todo lo anterior y sin sombras ni degradados, ?p=4 menú no fijo y sin recortes */
 const P = new URLSearchParams(location.search).get('p') || '';
 const NOJS = P === '1' || P === '3';
 if (P === '2' || P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none !important;transition:none !important}.exitR,.roll{transform:none !important}</style>');
+if (P === '4') document.head.insertAdjacentHTML('beforeend', '<style>header{position:relative !important;top:0 !important}.root{overflow-x:visible !important;isolation:auto !important}body{overflow-x:hidden}.pathBox,.box{zoom:1 !important}</style>');
 if (P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*{box-shadow:none !important;filter:none !important}.root{background:#F4F5F8 !important;container-type:normal !important}</style>');
 
 function fit() {
@@ -136,7 +137,7 @@ function route() {
   if (h === 'hablemos') { openHab(); return; }
   if (PAGES.includes(h)) { render(h); scrollTo({ top: 0, behavior: 'instant' }); return; }
   render('inicio');
-  if (ANCH.includes(h)) requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
+  if (ANCH.includes(h)) requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }));
   else if (!h) scrollTo({ top: 0, behavior: 'instant' });
 }
 
