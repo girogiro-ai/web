@@ -465,6 +465,11 @@ const ANCH = ['servicios', 'metodo', 'equipo'];
 let cur = null, curV = null;
 const variant = () => (innerWidth <= 700 ? 'm' : 'd');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+/* Pruebas de scroll en móvil: ?p=1 sin efectos de scroll, ?p=2 sin animaciones, ?p=3 todo lo anterior y sin sombras ni degradados */
+const P = new URLSearchParams(location.search).get('p') || '';
+const NOJS = P === '1' || P === '3';
+if (P === '2' || P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none !important;transition:none !important}.exitR,.roll{transform:none !important}</style>');
+if (P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*{box-shadow:none !important;filter:none !important}.root{background:#F4F5F8 !important;container-type:normal !important}</style>');
 
 function fit() {
   for (const el of app.querySelectorAll('.pathBox, .box')) {
@@ -494,7 +499,7 @@ function render(page) {
   }
   fit();
   onScroll();
-  if ('IntersectionObserver' in window) {
+  if (!NOJS && 'IntersectionObserver' in window) {
     if (window._io) _io.disconnect();
     window._io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '200px 0px' });
     app.querySelectorAll('section, .track').forEach(el => _io.observe(el));
@@ -521,7 +526,7 @@ function onScroll() {
 }
 
 let ticking = false;
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+if (!NOJS) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
 let lastW = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth === lastW) return; /* iPhone: la barra de Safari cambia el alto al hacer scroll; solo reaccionamos a cambios de ancho */
