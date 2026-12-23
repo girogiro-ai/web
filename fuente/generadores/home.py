@@ -2,8 +2,7 @@ from gen import *
 
 HOME_CSS = r'''
 .heroGrid{display:grid;grid-template-columns:980px minmax(0,1fr);align-items:center;gap:0}.heroAg{display:flex;justify-content:center;font-size:300px}
-@supports (animation-timeline: view()){.exitR{animation:exitR linear both;animation-timeline:--hero;animation-range:exit 0% exit 80%}}
-@keyframes exitR{to{transform:translateX(900px) rotate(60deg)}}
+.bounce{transform-origin:50% 100%;animation:bounce 4.8s ease-in-out 1s infinite}@keyframes bounce{0%,62%,100%{transform:translateY(0) scale(1,1)}66%{transform:translateY(0) scale(1.06,0.92)}72%{transform:translateY(-22%) scale(0.97,1.04)}78%{transform:translateY(0) scale(1.05,0.94)}82%{transform:translateY(0) scale(1,1)}85%{transform:translateY(0) scale(1.03,0.96)}89%{transform:translateY(-9%) scale(0.99,1.01)}93%{transform:translateY(0) scale(1.02,0.98)}96%{transform:translateY(0) scale(1,1)}}.bounce .eyes{animation:lookSide 7s ease-in-out infinite}@keyframes lookSide{0%,8%{transform:translate(0,0)}14%,46%{transform:translate(-30%,0)}52%,60%{transform:translate(0,0)}66%,92%{transform:translate(30%,0)}100%{transform:translate(0,0)}}
 .quiz{display:grid;grid-template-columns:5fr 7fr;grid-template-areas:"head opts" "res opts";gap:32px 64px;counter-reset:n;align-items:start}.qhead{grid-area:head}.qopts{grid-area:opts;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.qres{grid-area:res;padding:28px}
 .opt{display:flex;gap:14px;align-items:flex-start;padding:20px;cursor:pointer;font-size:16px;line-height:1.45;min-height:100%;box-sizing:border-box;transition:transform .15s}.opt:hover{transform:translateY(-2px)}.opt input{position:absolute;opacity:0;width:1px;height:1px}.opt input:checked{counter-increment:n}
 .ck{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid #9FA9AE;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.7)}.ck svg{opacity:0}
@@ -116,7 +115,7 @@ def body(m):
     o.append('<h1 class="h1">Diseñamos e implementamos sistemas de Inteligencia Artificial para tu empresa.</h1>')
     o.append('<p class="sub" style="max-width: 680px; margin-top: 28px; font-size: %s">Detectamos dónde la IA aporta más en tu empresa, diseñamos la solución a medida, la ponemos en marcha y acompañamos a tu equipo hasta que la usa de verdad.</p>' % ('17px' if m else '20px'))
     o.append('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px"><a class="btn" href="%s">Hablemos</a></div>' % L['hab'])
-    o.append('</div><div class="heroAg"><div class="exitR">' + AGENT(300 if not m else 130).replace('style="font-size: %dpx"' % (300 if not m else 130), 'style="font-size: 1em"') + '</div></div></div></section>')
+    o.append('</div><div class="heroAg"><div class="bounce">' + AGENT(300 if not m else 130).replace('style="font-size: %dpx"' % (300 if not m else 130), 'style="font-size: 1em"') + '</div></div></div></section>')
     # 2 te suena: letrero en movimiento
     QUOTES = ['Quiero usar la IA, pero no sé por dónde empezar.', 'Hago cotizaciones desde cero cada vez.', 'Copio datos a mano de un sistema a otro.',
               'El seguimiento de clientes depende de mi memoria.', 'No veo qué está pasando en ventas ni en operación.', 'Compramos una herramienta que nadie usa.']

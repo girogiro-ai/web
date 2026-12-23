@@ -90,12 +90,6 @@ const ANCH = ['servicios', 'metodo', 'equipo'];
 let cur = null, curV = null;
 const variant = () => (innerWidth <= 700 ? 'm' : 'd');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-/* Pruebas de scroll en móvil: ?p=1 sin efectos de scroll, ?p=2 sin animaciones, ?p=3 todo lo anterior y sin sombras ni degradados, ?p=4 menú no fijo y sin recortes */
-const P = new URLSearchParams(location.search).get('p') || '';
-const NOJS = P === '1' || P === '3';
-if (P === '2' || P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none !important;transition:none !important}.exitR,.roll{transform:none !important}</style>');
-if (P === '4') document.head.insertAdjacentHTML('beforeend', '<style>header{position:relative !important;top:0 !important}.root{overflow-x:visible !important;isolation:auto !important}body{overflow-x:hidden}.pathBox,.box{zoom:1 !important}</style>');
-if (P === '3') document.head.insertAdjacentHTML('beforeend', '<style>*{box-shadow:none !important;filter:none !important}.root{background:#F4F5F8 !important;container-type:normal !important}</style>');
 
 function fit() {
   for (const el of app.querySelectorAll('.pathBox, .box')) {
@@ -125,7 +119,7 @@ function render(page) {
   }
   fit();
   onScroll();
-  if (!NOJS && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     if (window._io) _io.disconnect();
     window._io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '200px 0px' });
     app.querySelectorAll('section, .track').forEach(el => _io.observe(el));
@@ -143,16 +137,10 @@ function route() {
 
 function onScroll() {
   app.querySelectorAll('.roll:not(.go)').forEach(r => { if (r.getBoundingClientRect().top < innerHeight * 0.85) r.classList.add('go'); });
-  const ex = app.querySelector('.exitR');
-  if (!ex) return;
-  if (reduce.matches) { ex.style.transform = ''; return; }
-  const hero = ex.closest('section');
-  const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.8)));
-  ex.style.transform = 'translateX(' + (p * 900) + 'px) rotate(' + (p * 60) + 'deg)';
 }
 
 let ticking = false;
-if (!NOJS) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
 let lastW = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth === lastW) return; /* iPhone: la barra de Safari cambia el alto al hacer scroll; solo reaccionamos a cambios de ancho */
@@ -194,7 +182,7 @@ html = '''<!DOCTYPE html>
 <meta name="claude:search" content="Prototipo navegable de la web de Giro, una agencia de inteligencia artificial para empresas. Se puede recorrer la página de inicio, las páginas de cada bloque de servicios y la ventana para reservar una llamada, en ordenador y en móvil. Estilo claro de cristal translúcido con un pequeño personaje animado de dos ojos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<style>''' + all_css + '''.roll{animation-play-state:paused}.roll.go{animation-play-state:running}@media (max-width:700px),(hover:none){body{overflow-x:hidden}.root{isolation:auto !important}.root>section,.root>footer{overflow-x:visible !important}.glass{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:linear-gradient(135deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.78) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.95),0 6px 20px rgba(31,38,64,0.07)}header.glass{background:rgba(255,255,255,0.96)}.glass::before,.glass::after{display:none}.ag{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:radial-gradient(circle at 32% 26%,#fff,rgba(250,251,253,0.96) 45%,rgba(240,244,249,0.96) 100%)}}.off,.off *{animation-play-state:paused !important}.exitR{will-change:transform}</style>
+<style>''' + all_css + '''.roll{animation-play-state:paused}.roll.go{animation-play-state:running}@media (max-width:700px),(hover:none){body{overflow-x:hidden}.root{isolation:auto !important}.root>section,.root>footer{overflow-x:visible !important}.glass{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:linear-gradient(135deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.78) 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,0.95),0 6px 20px rgba(31,38,64,0.07)}header.glass{background:rgba(255,255,255,0.96)}.glass::before,.glass::after{display:none}.ag{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:radial-gradient(circle at 32% 26%,#fff,rgba(250,251,253,0.96) 45%,rgba(240,244,249,0.96) 100%)}}.off,.off *{animation-play-state:paused !important}</style>
 </head>
 <body>
 <div class="root" id="app"></div>
